@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e9e4">
+<title>Dear My Friend - Kỷ yếu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rays"></div>
+<header class="topbar"><span>✦ OUR MEMORY · 2024—2027 ✦</span><button id="musicToggle" class="music-toggle" aria-label="Bật hoặc tắt nhạc">♫ Nhạc</button></header>
+
+<main>
+<section id="welcome" class="screen welcome active">
+  <div class="welcome-inner">
+    <p class="eyebrow">A LITTLE INVITATION FOR YOU</p>
+    <p class="dear">Dear</p>
+    <h1>My Friend</h1>
+    <div class="scroll-art" aria-hidden="true"><span>✿</span><b>🎀</b><span>✿</span></div>
+    <p class="intro">Một chiếc thiệp nhỏ dành riêng cho bạn.</p>
+    <label class="sr-only" for="guestName">Tên của bạn</label>
+    <input id="guestName" type="text" placeholder="Nhập tên của bạn..." autocomplete="off">
+    <button id="openBtn" class="primary">MỞ THIỆP <span>↗</span></button>
+    <p id="loginError" class="error" role="status"></p>
+    <p class="tiny-note">Hãy nhập tên có trong danh sách khách mời nhé!</p>
+  </div>
+</section>
+
+<section id="invitation" class="screen invitation">
+  <nav class="section-nav">
+    <button data-scroll="letter">Thư mời</button><button data-scroll="countdown">Đếm ngược</button>
+    <button data-scroll="gallery">Kỷ niệm</button><button data-scroll="guestbook">Lưu bút</button>
+  </nav>
+  <article class="paper" id="letter">
+    <div class="seal">🎓</div>
+    <p class="eyebrow">NIÊN KHÓA 2024 — 2027</p>
+    <h2>Giấy Mời</h2>
+    <p class="subtitle" id="inviteSubtitle">Buổi chụp ảnh kỷ yếu</p>
+    <div class="photo-frame"><img id="heroPhoto" src="images/default.jpg" alt="Ảnh kỷ yếu"></div>
+    <p class="recipient" id="recipientName"></p>
+    <p class="class-line" id="recipientClass"></p>
+    <p class="letter-message" id="letterMessage"></p>
+    <div class="details">
+      <div><span>THỜI GIAN</span><strong id="eventDateText">Ngày ...</strong></div>
+      <div><span>ĐỊA ĐIỂM</span><strong id="eventPlaceText">Địa điểm ...</strong></div>
+    </div>
+    <p class="signature" id="signature">Thân mến,</p>
+    <div class="ornament">✧ ❀ ✧</div>
+  </article>
+
+  <section class="content-section countdown-section" id="countdown">
+    <p class="eyebrow">SAVE THE DATE</p><h2>Ngày đặc biệt đang đến gần</h2>
+    <div class="countdown" aria-live="polite">
+      <div><strong id="days">00</strong><span>Ngày</span></div>
+      <div><strong id="hours">00</strong><span>Giờ</span></div>
+      <div><strong id="minutes">00</strong><span>Phút</span></div>
+      <div><strong id="seconds">00</strong><span>Giây</span></div>
+    </div>
+    <p class="muted" id="countdownCaption">Cùng chờ đón ngày chúng ta lưu giữ thanh xuân.</p>
+  </section>
+
+  <section class="content-section" id="gallery">
+    <p class="eyebrow">OUR LITTLE MOMENTS</p><h2>Album kỷ niệm</h2>
+    <p class="muted">Những khoảnh khắc chúng ta muốn giữ lại thật lâu.</p>
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <section class="content-section two-col">
+    <div class="info-card">
+      <p class="eyebrow">WHERE TO MEET</p><h2>Địa điểm</h2>
+      <p id="mapAddress">Địa điểm tổ chức sẽ được cập nhật tại đây.</p>
+      <a id="mapLink" class="text-link" href="#" target="_blank" rel="noopener">Mở bản đồ ↗</a>
+      <div class="map-frame"><iframe id="mapFrame" title="Bản đồ địa điểm" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div class="info-card">
+      <p class="eyebrow">A SMALL NOTE</p><h2>Lời nhắn dành cho bạn</h2>
+      <p id="personalNote">Cảm ơn bạn đã là một phần trong những năm tháng đáng nhớ này.</p>
+      <div class="big-flower">✿</div>
+    </div>
+  </section>
+
+  <section class="content-section rsvp-section" id="rsvp">
+    <p class="eyebrow">LET US KNOW</p><h2>Bạn sẽ tham dự chứ?</h2>
+    <p class="muted">Hãy gửi xác nhận để chúng mình chuẩn bị chu đáo hơn nhé.</p>
+    <form id="rsvpForm" class="form-card">
+      <p class="form-name" id="rsvpName"></p>
+      <div class="choice-row">
+        <label><input type="radio" name="attendance" value="Có, mình sẽ đến" checked> Mình sẽ đến</label>
+        <label><input type="radio" name="attendance" value="Rất tiếc, mình bận"> Mình không thể đến</label>
+      </div>
+      <button class="primary" type="submit">GỬI XÁC NHẬN</button>
+      <p id="rsvpStatus" class="status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="content-section guestbook-section" id="guestbook">
+    <p class="eyebrow">LEAVE A MEMORY</p><h2>Gửi một lời thương</h2>
+    <p class="muted">Một lời chúc nhỏ cũng đủ làm ngày hôm ấy đáng nhớ hơn.</p>
+    <form id="messageForm" class="form-card">
+      <p class="form-name" id="messageName"></p>
+      <textarea id="guestMessage" maxlength="500" placeholder="Viết lời nhắn của bạn..." required></textarea>
+      <button class="primary" type="submit">GỬI LỜI CHÚC</button>
+      <p id="messageStatus" class="status" role="status"></p>
+    </form>
+    <div id="messages" class="messages"></div>
+  </section>
+  <footer>Made with ♡ to remember our youth · 2024—2027</footer>
+  <button id="backBtn" class="back-btn">← Nhập tên khác</button>
+</section>
+</main>
+
+<audio id="backgroundMusic" src="music/nhac.mp3" loop preload="none"></audio>
+<div id="lightbox" class="lightbox" aria-hidden="true"><button id="closeLightbox" aria-label="Đóng ảnh">×</button><img id="lightboxImage" alt="Ảnh phóng to"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
