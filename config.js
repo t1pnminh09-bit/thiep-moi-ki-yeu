@@ -33,8 +33,8 @@ window.SITE_CONFIG = {
   Ảnh phải được upload đúng đường dẫn trong image/gallery.
 */
 window.GUESTS = {
-  "nguyen van an": {
-    name: "Nguyễn Văn An",
+  "Nguyễn Vũ Kim Ngân": {
+    name: "Nguyễn Vũ Kim Ngân",
     className: "Lớp 12 Toán 2 · Trường THPT chuyên Nguyễn Trãi",
     subtitle: "Buổi chụp ảnh kỷ yếu",
     image: "images/an.jpg",
